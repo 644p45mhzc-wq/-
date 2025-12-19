@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登革热疾病防控信息平台</title>
+    <link rel="stylesheet" href="dengue.prevention.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🦟</span>
+                <span class="logo-text">登革热防控平台</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">首页</a></li>
+                <li><a href="#dengue-info" class="nav-link">疾病介绍</a></li>
+                <li><a href="#risk-map" class="nav-link">风险地图</a></li>
+                <li><a href="#community" class="nav-link">社区预警</a></li>
+                <li><a href="#report" class="nav-link">信息上报</a></li>
+                <li><a href="#rewards" class="nav-link">积分奖励</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 首页横幅 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">登革热疾病防控信息平台</h1>
+            <p class="hero-subtitle">实时监测 · 智能预警 · 全民参与</p>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-cases">0</div>
+                    <div class="stat-label">累计病例</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="high-risk-areas">0</div>
+                    <div class="stat-label">高风险区域</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="active-users">0</div>
+                    <div class="stat-label">活跃用户</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z" fill="rgba(255,255,255,0.1)"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 登革热疾病介绍区域 -->
+    <section id="dengue-info" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">登革热疾病介绍</h2>
+            <p class="section-subtitle">了解登革热，科学防控，保护健康</p>
+            
+            <div class="dengue-info-grid">
+                <div class="info-card">
+                    <div class="info-icon">🦠</div>
+                    <h3>什么是登革热</h3>
+                    <p>登革热是由登革病毒引起的急性蚊媒传染病，主要通过白纹伊蚊和埃及伊蚊叮咬传播。该病在全球热带和亚热带地区广泛流行，是我国重点防控的传染病之一。</p>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">🌡️</div>
+                    <h3>主要症状</h3>
+                    <ul class="symptoms-list">
+                        <li>突发高热（39-40°C），持续3-7天</li>
+                        <li>剧烈头痛、眼眶痛、关节肌肉疼痛</li>
+                        <li>皮疹：发病后3-6天出现，多为斑丘疹或麻疹样皮疹</li>
+                        <li>出血倾向：皮肤瘀点、牙龈出血、鼻出血等</li>
+                        <li>严重者可出现登革出血热或登革休克综合征</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">🦟</div>
+                    <h3>传播途径</h3>
+                    <p>登革热主要通过<strong>蚊虫叮咬</strong>传播：</p>
+                    <ul class="transmission-list">
+                        <li>主要媒介：白纹伊蚊（花斑蚊）、埃及伊蚊</li>
+                        <li>传播方式：蚊虫叮咬感染者后，病毒在蚊体内繁殖，再叮咬健康人时传播</li>
+                        <li>高发季节：夏秋季节（5-11月），气温高、雨水多时蚊虫活动频繁</li>
+                        <li>易感人群：人群普遍易感，儿童和老年人症状可能更严重</li>
+                    </ul>
+                </div>
+                
+                <div class="info-card">
+                    <div class="info-icon">🛡️</div>
+                    <h3>预防措施</h3>
+                    <ul class="prevention-list">
+                        <li><strong>清除积水：</strong>及时清理家中、社区内的各类积水容器，防止蚊虫孳生</li>
+                        <li><strong>防蚊叮咬：</strong>使用蚊帐、蚊香、驱蚊液，穿长袖长裤</li>
+                        <li><strong>环境整治：</strong>定期清理垃圾，保持环境卫生</li>
+                        <li><strong>及时就医：</strong>出现疑似症状及时就医，避免延误治疗</li>
+                        <li><strong>社区参与：</strong>积极参与社区防控活动，共同维护健康环境</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="dengue-stats-box">
+                <h3>登革热防控数据</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-icon">📊</div>
+                        <div class="stat-content">
+                            <div class="stat-value">95%</div>
+                            <div class="stat-desc">防控有效率</div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-content">
+                            <div class="stat-value">24小时</div>
+                            <div class="stat-desc">响应时间</div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <div class="stat-value">10万+</div>
+                            <div class="stat-desc">参与居民</div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <div class="stat-value">5000+</div>
+                            <div class="stat-desc">清除积水点</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="important-notice">
+                <div class="notice-icon">⚠️</div>
+                <div class="notice-content">
+                    <h4>重要提示</h4>
+                    <p>登革热目前没有特效治疗药物，主要采取对症支持治疗。预防是关键！如出现发热、皮疹等症状，请及时就医并告知医生旅行史和接触史。早发现、早诊断、早治疗是控制病情的关键。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 风险地图区域 -->
+    <section id="risk-map" class="section">
+        <div class="container">
+            <h2 class="section-title">实时风险等级地图</h2>
+            <p class="section-subtitle">基于GIS技术，综合分析病例地址、蚊媒密度、气象数据，识别高风险区域</p>
+            
+            <div class="risk-legend">
+                <div class="legend-item">
+                    <span class="legend-color low-risk"></span>
+                    <span>低风险</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color medium-risk"></span>
+                    <span>中风险</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color high-risk"></span>
+                    <span>高风险</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color very-high-risk"></span>
+                    <span>极高风险</span>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <div id="risk-map-view"></div>
+                <div class="map-controls">
+                    <button class="control-btn" onclick="updateRiskData()">刷新数据</button>
+                    <button class="control-btn" onclick="toggleLayers()">切换图层</button>
+                </div>
+            </div>
+
+            <div class="risk-alerts">
+                <h3>当前高风险区域预警</h3>
+                <div id="risk-alerts-list" class="alerts-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 社区预警区域 -->
+    <section id="community" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">社区工作者预警</h2>
+            <p class="section-subtitle">高风险区与城市结构叠加分析，精准定位需要重点关注的区域</p>
+            
+            <div class="community-grid">
+                <div class="community-card">
+                    <div class="card-icon">🏘️</div>
+                    <h3>城中村</h3>
+                    <div class="card-stats">
+                        <span class="card-number" id="village-count">12</span>
+                        <span class="card-label">个高风险点</span>
+                    </div>
+                    <button class="card-btn" onclick="viewDetails('village')">查看详情</button>
+                </div>
+                
+                <div class="community-card">
+                    <div class="card-icon">🏚️</div>
+                    <h3>废弃地</h3>
+                    <div class="card-stats">
+                        <span class="card-number" id="abandoned-count">8</span>
+                        <span class="card-label">个高风险点</span>
+                    </div>
+                    <button class="card-btn" onclick="viewDetails('abandoned')">查看详情</button>
+                </div>
+                
+                <div class="community-card">
+                    <div class="card-icon">🚗</div>
+                    <h3>地下车库</h3>
+                    <div class="card-stats">
+                        <span class="card-number" id="garage-count">15</span>
+                        <span class="card-label">个高风险点</span>
+                    </div>
+                    <button class="card-btn" onclick="viewDetails('garage')">查看详情</button>
+                </div>
+                
+                <div class="community-card">
+                    <div class="card-icon">🏢</div>
+                    <h3>老旧小区</h3>
+                    <div class="card-stats">
+                        <span class="card-number" id="old-community-count">23</span>
+                        <span class="card-label">个高风险点</span>
+                    </div>
+                    <button class="card-btn" onclick="viewDetails('old-community')">查看详情</button>
+                </div>
+            </div>
+
+            <div class="community-alerts">
+                <h3>待处理预警任务</h3>
+                <div id="community-tasks-list" class="tasks-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 信息上报区域 -->
+    <section id="report" class="section">
+        <div class="container">
+            <h2 class="section-title">信息上报</h2>
+            <p class="section-subtitle">参与众包监测，上传蚊虫密度和可疑积水信息，共同守护社区健康</p>
+            
+            <div class="report-container">
+                <div class="report-form">
+                    <h3>上报信息</h3>
+                    <form id="report-form" onsubmit="submitReport(event)">
+                        <div class="form-group">
+                            <label for="report-type">上报类型</label>
+                            <select id="report-type" class="form-control" required>
+                                <option value="">请选择</option>
+                                <option value="mosquito">蚊虫密度</option>
+                                <option value="water">积水情况</option>
+                                <option value="case">疑似病例</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="report-location">位置信息</label>
+                            <input type="text" id="report-location" class="form-control" placeholder="请输入详细地址" required>
+                            <button type="button" class="location-btn" onclick="getCurrentLocation()">📍 获取当前位置</button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="report-description">详细描述</label>
+                            <textarea id="report-description" class="form-control" rows="4" placeholder="请详细描述情况..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="report-image">上传照片（可选）</label>
+                            <input type="file" id="report-image" class="form-control" accept="image/*">
+                        </div>
+                        
+                        <button type="submit" class="submit-btn">提交上报</button>
+                    </form>
+                </div>
+                
+                <div class="report-stats">
+                    <h3>我的贡献</h3>
+                    <div class="contribution-stats">
+                        <div class="contribution-item">
+                            <div class="contribution-number" id="my-reports">0</div>
+                            <div class="contribution-label">上报次数</div>
+                        </div>
+                        <div class="contribution-item">
+                            <div class="contribution-number" id="my-points">0</div>
+                            <div class="contribution-label">累计积分</div>
+                        </div>
+                        <div class="contribution-item">
+                            <div class="contribution-number" id="my-rank">-</div>
+                            <div class="contribution-label">排名</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 积分奖励区域 -->
+    <section id="rewards" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">积分奖励系统</h2>
+            <p class="section-subtitle">参与防控活动，获得积分奖励，兑换精美礼品</p>
+            
+            <div class="rewards-container">
+                <div class="points-system">
+                    <h3>积分规则</h3>
+                    <div class="points-list">
+                        <div class="points-item">
+                            <span class="points-icon">📝</span>
+                            <div class="points-info">
+                                <div class="points-action">上报信息</div>
+                                <div class="points-value">+10 积分</div>
+                            </div>
+                        </div>
+                        <div class="points-item">
+                            <span class="points-icon">✅</span>
+                            <div class="points-info">
+                                <div class="points-action">清除积水</div>
+                                <div class="points-value">+20 积分</div>
+                            </div>
+                        </div>
+                        <div class="points-item">
+                            <span class="points-icon">📸</span>
+                            <div class="points-info">
+                                <div class="points-action">上传照片</div>
+                                <div class="points-value">+5 积分</div>
+                            </div>
+                        </div>
+                        <div class="points-item">
+                            <span class="points-icon">🎯</span>
+                            <div class="points-info">
+                                <div class="points-action">连续签到</div>
+                                <div class="points-value">+15 积分/天</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="rewards-shop">
+                    <h3>积分商城</h3>
+                    <div class="shop-grid" id="rewards-shop-grid"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>关于我们</h4>
+                    <p>登革热疾病防控信息平台致力于通过科技手段，实现全民参与的疾病防控体系。</p>
+                </div>
+                <div class="footer-section">
+                    <h4>联系方式</h4>
+                    <p>热线电话：400-XXX-XXXX</p>
+                    <p>邮箱：info@dengue-prevention.gov.cn</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#risk-map">风险地图</a></li>
+                        <li><a href="#community">社区预警</a></li>
+                        <li><a href="#report">信息上报</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 登革热疾病防控信息平台. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="dengue-prevention.js"></script>
+</body>
+</html>
+
